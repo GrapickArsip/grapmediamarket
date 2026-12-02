@@ -21,4 +21,17 @@ class ExampleTest extends TestCase
             ->assertSee('+62 819-9269-9963')
             ->assertSee('https://wa.me/6281992699963', false);
     }
+
+    public function test_vite_assets_use_https_when_request_is_forwarded_by_ngrok(): void
+    {
+        $response = $this->withServerVariables([
+            'HTTP_X_FORWARDED_PROTO' => 'https',
+        ])->get('/');
+
+        $response->assertOk();
+        $this->assertMatchesRegularExpression(
+            '#(?:href|src)="https://[^"]+/build/assets/app-[^"]+\.(?:css|js)"#',
+            $response->getContent(),
+        );
+    }
 }
