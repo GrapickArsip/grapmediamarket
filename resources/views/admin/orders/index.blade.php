@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title','Kelola Pesanan')
+@section('content')
+<section class="mx-auto max-w-6xl px-5 py-10"><h1 class="text-3xl font-extrabold text-blue-950">Kelola Pesanan</h1><form class="mt-6"><input name="search" value="{{ request('search') }}" placeholder="Cari invoice atau pelanggan..." class="w-full max-w-md rounded-xl border-slate-300 px-4 py-3"></form><div class="mt-6 overflow-x-auto rounded-2xl border bg-white"><table class="w-full text-left text-sm"><thead class="border-b text-slate-500"><tr><th class="p-4">Invoice</th><th>Pelanggan</th><th>Total</th><th>Pembayaran</th><th>Proyek</th><th>Aksi</th></tr></thead><tbody>@foreach($orders as $order)<tr class="border-b"><td class="p-4 font-bold">{{ $order->invoice_number }}</td><td>{{ $order->customer_name }}</td><td>Rp{{ number_format($order->total,0,',','.') }}</td><td>{{ $order->payment_status }}</td><td>{{ $order->project_status }}</td><td><a class="font-bold text-blue-600" href="{{ route('admin.orders.show',$order) }}">Kelola</a></td></tr>@endforeach</tbody></table></div><div class="mt-6">{{ $orders->links() }}</div></section>
+@endsection

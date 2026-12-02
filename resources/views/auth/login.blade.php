@@ -1,0 +1,5 @@
+@extends('layouts.app')
+@section('title','Masuk')
+@section('content')
+<section class="mx-auto max-w-md px-5 py-16"><div class="rounded-3xl border border-slate-200 bg-white p-8 shadow-xl"><h1 class="text-3xl font-extrabold text-blue-950">Masuk ke GRAPMEDIA</h1><p class="mt-2 text-sm text-slate-500">Kelola pesanan dan proyek Anda.</p><form method="POST" action="{{ route('login') }}" class="mt-7 space-y-5">@csrf<label class="block text-sm font-bold">Email<input name="email" type="email" value="{{ old('email') }}" required class="mt-2 w-full rounded-xl border-slate-300 px-4 py-3"></label><label class="block text-sm font-bold">Password<input name="password" type="password" required class="mt-2 w-full rounded-xl border-slate-300 px-4 py-3"></label>@error('email')<p class="text-sm text-red-600">{{ $message }}</p>@enderror<button class="w-full rounded-xl bg-blue-600 py-3.5 font-bold text-white">Masuk</button></form><p class="mt-6 text-center text-sm text-slate-500">Belum punya akun? <a href="{{ route('register') }}" class="font-bold text-blue-600">Daftar</a></p></div></section>
+@endsection
